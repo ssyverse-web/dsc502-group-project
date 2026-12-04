@@ -1,73 +1,626 @@
-<p class="placeholder">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Higher Education Enrollment Analysis</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 50px 30px 70px;
+            line-height: 1.65;
+            color: #222;
+            background: #ffffff;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            margin-top: 50px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            max-width: 1100px;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 0;
+        }
+
+        .placeholder {
+            color: #777;
+            font-style: italic;
+        }
+
+        .visualization {
+            margin: 25px 0 30px;
+            overflow-x: auto;
+        }
+
+        .dashboard-section {
+            margin-bottom: 55px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tableau-viz {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <header>
+
+        <h1>Higher Education Enrollment Analysis</h1>
+
+        <p class="subtitle">
+            Institutional Enrollment, Online Education,
+            and Student Geography, 2020–2024
+        </p>
+
+        <p class="subtitle">
+            DSC 402/502 · Group Data Visualization Project ·
+            University of Michigan-Flint · Fall 2026
+        </p>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ========================================= -->
+        <!-- INTRODUCTION -->
+        <!-- ========================================= -->
+
+        <h2>Introduction</h2>
+
+        <p>
+            Higher education enrollment varies considerably across
+            institutions, both in terms of the total number of
+            students enrolled and the proportion of students
+            participating in different instructional modalities.
+            Online education also allows institutions to reach
+            students beyond their immediate geographic locations,
+            although the extent of this geographic reach may
+            differ substantially among universities.
+        </p>
+
+        <p>
+            This project uses interactive Tableau dashboards to
+            explore institutional enrollment, changes in enrollment
+            over time, participation in online education, and the
+            geographic distribution of online students. Particular
+            attention is given to the period between Fall 2020 and
+            Fall 2024. The objective is to examine these patterns
+            through complementary visualization techniques rather
+            than relying on a single measure of enrollment.
+        </p>
+
+
+        <!-- ========================================= -->
+        <!-- DATA AND METHODOLOGY -->
+        <!-- ========================================= -->
+
+        <h2>Data and Methodology</h2>
+
+        <p>
+            The data used in this project come from the Integrated
+            Postsecondary Education Data System (IPEDS), maintained
+            by the National Center for Education Statistics (NCES).
+            IPEDS collects information on postsecondary institutions
+            in the United States, including institutional
+            characteristics and student enrollment.
+        </p>
+
+        <p>
+            Our analysis examines total enrollment alongside
+            enrollment in different instructional modalities.
+            Students enrolled exclusively online are distinguished
+            from students participating in a combination of online
+            and traditional instruction, as well as students not
+            enrolled in distance education courses.
+        </p>
+
+        <p>
+            Both absolute and relative measures are used throughout
+            the dashboards. Absolute enrollment counts communicate
+            institutional size, while percentages allow comparisons
+            between institutions with substantially different
+            student populations. To examine changes over time,
+            enrollment is also expressed relative to each
+            institution's Fall 2020 enrollment, establishing
+            a common baseline of 100%.
+        </p>
+
+        <p>
+            The dashboards were developed using Tableau and
+            incorporate tables, line graphs, bullet charts, and
+            treemaps. Interactive filters allow users to explore
+            enrollment patterns according to institution,
+            academic term, student level, state or territory,
+            institutional control, and institutional type.
+        </p>
+
+
+        <!-- ========================================= -->
+        <!-- INTERACTIVE VISUALIZATIONS -->
+        <!-- ========================================= -->
+
+        <h2>Interactive Visualizations</h2>
+
+        <p>
+            The following four dashboards provide complementary
+            perspectives on higher education enrollment.
+            Readers can interact with the visualizations and
+            adjust the available filters to investigate
+            particular institutions and enrollment patterns.
+        </p>
+
+        <p>
+            The specific numerical examples discussed below
+            refer primarily to Michigan public universities,
+            using the filters displayed in the dashboards.
+            Other institutions and geographic regions can be
+            explored by modifying the relevant filters.
+        </p>
+
+
+        <!-- ========================================= -->
+        <!-- VISUALIZATION 1 -->
+        <!-- ========================================= -->
+
+        <section class="dashboard-section">
+
+            <h3>
+                Visualization 1: Institutional Enrollment Dashboard
+            </h3>
+
+            <div class="visualization">
+
+                <tableau-viz
+                    id="enrollmentDashboard"
+                    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/EnrollmentDashboard"
+                    width="100%"
+                    height="1050px"
+                    toolbar="bottom">
+                </tableau-viz>
+
+            </div>
+
+            <p>
+                The first dashboard provides a detailed overview
+                of institutional enrollment, distinguishing among
+                students enrolled exclusively online, hybrid
+                students, and traditional students. The inclusion
+                of both absolute enrollment counts and percentages
+                allows meaningful comparisons between institutions
+                of different sizes. The accompanying table examines
+                the geographic distribution of fully online
+                students, distinguishing among in-state students,
+                domestic out-of-state students, and students
+                located outside the United States.
+            </p>
+
+            <p>
+                An interesting finding is that institutions with
+                smaller total enrollments can have proportionally
+                greater participation in online education. For
+                example, in Fall 2024, approximately 29.28% of
+                students at the University of Michigan-Flint were
+                enrolled exclusively online, compared with 5.15%
+                at Michigan State University and 2.80% at the
+                University of Michigan-Ann Arbor. Another 44.10%
+                of UM-Flint students were classified as hybrid
+                students. Together, the online and hybrid categories
+                accounted for approximately 73.38% of UM-Flint's
+                total enrollment. These comparisons demonstrate
+                the importance of examining relative enrollment
+                alongside absolute student counts.
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- VISUALIZATION 2 -->
+        <!-- ========================================= -->
+
+        <section class="dashboard-section">
+
+            <h3>
+                Visualization 2: Enrollment Trends, 2020–2024
+            </h3>
+
+            <div class="visualization">
+
+                <tableau-viz
+                    id="enrollmentGraphDashboard"
+                    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/EnrollmentGraphDashboard"
+                    width="100%"
+                    height="950px"
+                    toolbar="bottom">
+                </tableau-viz>
+
+            </div>
+
+            <p>
+                This dashboard examines changes in institutional
+                enrollment between Fall 2020 and Fall 2024. The
+                first line graph displays absolute enrollment
+                counts, while the second expresses enrollment as
+                a percentage of each institution's Fall 2020
+                enrollment. The latter establishes a common
+                reference point of 100%, allowing proportional
+                changes to be compared across universities despite
+                substantial differences in their initial enrollment.
+                Line graphs are particularly appropriate for these
+                comparisons because they emphasize temporal
+                trajectories and changes between successive years.
+            </p>
+
+            <p>
+                The normalized line graph reveals considerable
+                variation in institutional enrollment trajectories.
+                Some universities experienced enrollment growth
+                over the period, while others experienced declines.
+                Among the Michigan public universities displayed,
+                Fall 2024 enrollment ranged from approximately
+                78% to 110% of their respective Fall 2020 enrollment
+                levels. This corresponds to changes ranging from
+                an approximately 22% decline to a 10% increase.
+                The accompanying bullet chart compares total
+                enrollment with fully online enrollment for the
+                selected term, providing additional insight into
+                the relative importance of online education at
+                each institution. Together, these graphs demonstrate
+                the complementary roles of absolute and relative
+                measures in time-series visualization.
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- VISUALIZATION 3 -->
+        <!-- ========================================= -->
+
+        <section class="dashboard-section">
+
+            <h3>
+                Visualization 3: Total and Online Enrollment Treemaps
+            </h3>
+
+            <div class="visualization">
+
+                <tableau-viz
+                    id="treemapDashboard"
+                    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/TreemapDashboard"
+                    width="100%"
+                    height="900px"
+                    toolbar="bottom">
+                </tableau-viz>
+
+            </div>
+
+            <p>
+                The treemap dashboard provides an alternative
+                representation of institutional enrollment using
+                rectangular area and color intensity to communicate
+                differences in enrollment magnitude. The first
+                treemap represents total institutional enrollment,
+                while the second represents the number of students
+                enrolled exclusively online. Larger rectangles
+                correspond to institutions with greater enrollment
+                counts. This visualization technique emphasizes
+                the relative contribution of each institution to
+                enrollment across the selected universities.
+            </p>
+
+            <p>
+                Comparing the two treemaps reveals that institutions
+                with the largest total enrollment do not necessarily
+                have the largest online student populations. In
+                Fall 2024, the University of Michigan-Ann Arbor
+                and Michigan State University had the largest total
+                enrollments among the displayed institutions, with
+                52,855 and 52,089 students, respectively. However,
+                Central Michigan University and Wayne State
+                University had the largest fully online enrollments,
+                with 3,356 and 3,013 students, respectively.
+                The treemaps therefore highlight differences in
+                the distribution of total and online enrollment
+                that may be less immediately apparent in a
+                numerical table. Because the two treemaps represent
+                different enrollment totals, their rectangle areas
+                should primarily be compared within each treemap.
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- VISUALIZATION 4 -->
+        <!-- ========================================= -->
+
+        <section class="dashboard-section">
+
+            <h3>
+                Visualization 4: Geographic Distribution of Online Students
+            </h3>
+
+            <div class="visualization">
+
+                <tableau-viz
+                    id="geographicDashboard"
+                    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/Dashboard4"
+                    width="100%"
+                    height="1000px"
+                    toolbar="bottom">
+                </tableau-viz>
+
+            </div>
+
+            <p>
+                The final dashboard investigates the geographic
+                distribution of online students between Fall
+                2020 and Fall 2024. Separate line graphs display
+                the percentages of online students located
+                within the institution's state, elsewhere in
+                the United States, and outside the United States.
+                The use of percentages rather than absolute
+                counts allows institutions with different
+                online student population sizes to be compared
+                more directly. The line graphs also allow changes
+                in the geographic composition of online enrollment
+                to be examined over time.
+            </p>
+
+            <p>
+                The visualizations reveal substantial differences
+                in the geographic composition of online enrollment
+                across universities. Although online education
+                allows students to participate remotely, many
+                institutions continue to enroll predominantly
+                in-state online students. For example, the Fall
+                2024 enrollment data indicate that approximately
+                90.79% of fully online students at the University
+                of Michigan-Flint were located in Michigan,
+                compared with 41.65% at the University of
+                Michigan-Ann Arbor. These differences illustrate
+                variation in the geographic reach of online
+                education. However, further analysis would be
+                necessary to identify the institutional,
+                demographic, and economic factors responsible
+                for these patterns.
+            </p>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- RESULTS AND DISCUSSION -->
+        <!-- ========================================= -->
+
+        <h2>Results and Discussion</h2>
+
+        <p>
+            Collectively, the four dashboards demonstrate the
+            importance of examining higher education enrollment
+            from multiple perspectives. Absolute enrollment
+            counts provide information about institutional size,
+            while percentages and normalized enrollment measures
+            allow comparisons between institutions of different
+            sizes. The visualizations reveal that universities
+            differ considerably in their enrollment trajectories,
+            participation in online education, and geographic
+            distribution of online students.
+        </p>
+
+        <p>
+            One particularly notable finding is that institutional
+            size is not necessarily a reliable indicator of the
+            relative importance of online education. Some smaller
+            universities have considerably higher proportions
+            of online students than larger institutions.
+            Furthermore, the geographic distribution of online
+            enrollment demonstrates that distance education does
+            not necessarily correspond to geographic distance
+            between students and their institutions. Many online
+            students continue to reside within the same state
+            as their university.
+        </p>
+
+        <p>
+            From a data visualization perspective, the combination
+            of tables, line graphs, bullet charts, and treemaps
+            provides complementary approaches to examining
+            enrollment patterns. Tables facilitate precise
+            numerical comparisons, line graphs emphasize changes
+            over time, and treemaps communicate relative magnitude.
+            The interactive filters further allow readers to
+            investigate particular institutions and enrollment
+            categories. Using multiple visualization techniques
+            therefore provides a more comprehensive understanding
+            of the data than relying on any single visualization.
+        </p>
+
+
+        <!-- ========================================= -->
+        <!-- LIMITATIONS -->
+        <!-- ========================================= -->
+
+        <h2>Interpretation and Limitations</h2>
+
+        <p>
+            The relationships presented in these dashboards are
+            descriptive rather than causal. Although the
+            visualizations reveal differences in enrollment
+            patterns across institutions and over time, they
+            do not independently establish the causes of those
+            differences. Factors such as institutional policies,
+            program availability, tuition costs, demographic
+            changes, and broader economic conditions may all
+            influence enrollment decisions.
+        </p>
+
+        <p>
+            The interpretation of the visualizations also depends
+            on the filters selected by the user. Comparisons should
+            therefore be made with attention to the academic term,
+            institutional characteristics, student level, and
+            geographic region being examined. In particular,
+            enrollment percentages should be interpreted alongside
+            their corresponding absolute counts, since similar
+            percentages can represent substantially different
+            numbers of students.
+        </p>
+
+
+        <!-- ========================================= -->
+        <!-- GROUP MEMBERS -->
+        <!-- ========================================= -->
+
+        <h2>Group Members</h2>
+
+        <p class="placeholder">
             Group member names forthcoming.
         </p>
 
 
+        <!-- ========================================= -->
+        <!-- REFERENCES -->
+        <!-- ========================================= -->
+
         <h2>References and Data Sources</h2>
 
-        <p class="placeholder">
-            References and dataset links forthcoming.
+        <p>
+            National Center for Education Statistics (NCES).
+            Integrated Postsecondary Education Data System (IPEDS).
+            U.S. Department of Education.
+            <a href="https://nces.ed.gov/ipeds/"
+               target="_blank"
+               rel="noopener noreferrer">
+                https://nces.ed.gov/ipeds/
+            </a>
         </p>
-<h2>Interactive Visualizations</h2>
 
-<p>
-    The following interactive Tableau dashboards explore
-    higher education enrollment using data from the
-    Integrated Postsecondary Education Data System (IPEDS).
-    The visualizations provide different perspectives on
-    enrollment patterns and allow readers to explore
-    the data interactively.
-</p>
+        <p>
+            <strong>Data access:</strong>
+            <a href="https://nces.ed.gov/ipeds/use-the-data"
+               target="_blank"
+               rel="noopener noreferrer">
+                IPEDS — Use the Data
+            </a>
+        </p>
 
+        <p>
+            <strong>Visualization software:</strong>
+            <a href="https://public.tableau.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Tableau Public
+            </a>
+        </p>
 
-<h3>Visualization 1: Enrollment Dashboard</h3>
-
-<tableau-viz
-    id="enrollmentDashboard"
-    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/EnrollmentDashboard"
-    width="100%"
-    height="800px"
-    toolbar="bottom">
-</tableau-viz>
-
-
-<h3>Visualization 2: Enrollment Graph Dashboard</h3>
-
-<tableau-viz
-    id="enrollmentGraphDashboard"
-    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/EnrollmentGraphDashboard"
-    width="100%"
-    height="650px"
-    toolbar="bottom">
-</tableau-viz>
+        <p>
+            The interactive dashboards embedded on this page
+            were developed by members of the DSC 402/502
+            group project.
+        </p>
 
 
-<h3>Visualization 3: Enrollment Treemap</h3>
-
-<tableau-viz
-    id="treemapDashboard"
-    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/TreemapDashboard"
-    width="100%"
-    height="700px"
-    toolbar="bottom">
-</tableau-viz>
-
-
-<h3>Visualization 4</h3>
-
-<tableau-viz
-    id="dashboard4"
-    src="https://public.tableau.com/views/DSC_402_502_IPEDS_Enrollment_Dashboard/Dashboard4"
-    width="100%"
-    height="800px"
-    toolbar="bottom">
-</tableau-viz>
     </main>
 
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
     <footer>
-        DSC 502 · Group Data Visualization Project · Fall 2026
+
+        DSC 402/502 · Group Data Visualization Project · Fall 2026
+
+        <p>
+            University of Michigan-Flint
+        </p>
+
     </footer>
-<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+
+
+    <!-- TABLEAU EMBEDDING API -->
+
+    <script
+        type="module"
+        src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js">
+    </script>
+
+
 </body>
 
 </html>
